@@ -1,15 +1,12 @@
 import express, { Router } from "express";
+import { login, logout, signup } from "../controllers/auth.controller.js";
 
 const router = express.Router();
 
-router.get("/signup", (req,res)=>{
-    res.send("signUp EndPoint");
-})
-router.get("/login", (req,res)=>{
-    res.send("login EndPoint");
-})
-router.get("/logout", (req,res)=>{
-    res.send("Logout EndPoint");
-})
+router.post("/signup", signup)
+
+router.get("/login", login)
+
+router.get("/logout", logout)
 
 export default router;
